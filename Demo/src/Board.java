@@ -26,4 +26,82 @@ public class Board {
         }
 
     }
+
+    Stone correspondingWinnerStone(Stone s){
+        if(s == Stone.RED) return Stone.WINNING_RED;
+        if(s == Stone.YELLOW) return Stone.WINNING_YELLOW;
+        throw new  IllegalArgumentException("No such corresponding winning Stone");
+    }
+
+    public boolean hasWinner() {
+        boolean hasWinner = false;
+        //always looks at lowest than most leftward stone of a 4
+
+        //Diagonal right
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (    grid[i][j] == grid[i + 1][j + 1] &&
+                        grid[i][j] == grid[i + 2][j + 2] &&
+                        grid[i][j] == grid[i + 3][j + 3]
+                ) {
+
+                    grid[i][j] = correspondingWinnerStone(grid[i][j]);
+                    grid[i+1][j+1] = correspondingWinnerStone(grid[i][j]);
+                    grid[i+2][j+2] = correspondingWinnerStone(grid[i][j]);
+                    grid[i+3][j+3] = correspondingWinnerStone(grid[i][j]);
+                    hasWinner = true;
+                }
+            }
+        }
+        //Diagonal left
+        for (int i = 3; i < 7; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (    grid[i][j] == grid[i - 1][j + 1] &&
+                        grid[i][j] == grid[i - 2][j + 2] &&
+                        grid[i][j] == grid[i - 3][j + 3]
+                ) {
+
+                    grid[i][j] = correspondingWinnerStone(grid[i][j]);
+                    grid[i-1][j+1] = correspondingWinnerStone(grid[i][j]);
+                    grid[i-2][j+2] = correspondingWinnerStone(grid[i][j]);
+                    grid[i-3][j+3] = correspondingWinnerStone(grid[i][j]);
+                    hasWinner = true;
+                }
+            }
+        }
+        //row
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 6; j++) {
+                if (    grid[i][j] == grid[i + 1][j] &&
+                        grid[i][j] == grid[i + 2][j] &&
+                        grid[i][j] == grid[i + 3][j]
+                ) {
+
+                    grid[i][j] = correspondingWinnerStone(grid[i][j]);
+                    grid[i+1][j] = correspondingWinnerStone(grid[i][j]);
+                    grid[i+2][j] = correspondingWinnerStone(grid[i][j]);
+                    grid[i+3][j] = correspondingWinnerStone(grid[i][j]);
+                    hasWinner = true;
+                }
+            }
+        }
+        //collum
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (    grid[i][j] == grid[i][j + 1] &&
+                        grid[i][j] == grid[i][j + 2] &&
+                        grid[i][j] == grid[i][j + 3]
+                ) {
+
+                    grid[i][j] = correspondingWinnerStone(grid[i][j]);
+                    grid[i][j+1] = correspondingWinnerStone(grid[i][j]);
+                    grid[i][j+2] = correspondingWinnerStone(grid[i][j]);
+                    grid[i][j+3] = correspondingWinnerStone(grid[i][j]);
+                    hasWinner = true;
+                }
+            }
+        }
+
+        return hasWinner;
+    }
 }
