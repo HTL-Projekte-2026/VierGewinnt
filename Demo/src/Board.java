@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class Board {
 private Stone[][] grid = new Stone[7][6];
     public Stone[][] getGrid() {
@@ -6,9 +8,7 @@ private Stone[][] grid = new Stone[7][6];
 
     public Board() {
         for (Stone[] col : grid){
-            for (Stone s : col){
-                s=Stone.NONE;
-            }
+            Arrays.fill(col,Stone.NONE);
         }
     }
 
