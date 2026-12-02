@@ -144,4 +144,16 @@ public class Board {
 
         return hasWinner;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder str = new StringBuilder();
+        for(Stone[] col : grid){
+            for (Stone s: col){
+                str.append(s);
+            }
+            str.append("\n");
+        }
+        return str.toString();
+    }
 }
