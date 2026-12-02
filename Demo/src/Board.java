@@ -4,8 +4,8 @@ public class Board {
     private Stone[][] grid = new Stone[7][6];
 
     public Board() {
-        for (Stone[] col : grid){
-            Arrays.fill(col,Stone.NONE);
+        for (Stone[] col : grid) {
+            Arrays.fill(col, Stone.NONE);
         }
     }
 
@@ -13,7 +13,7 @@ public class Board {
         return grid;
     }
 
-    public void addStone(Stone s, int pos) throws IllegalArgumentException{
+    public void addStone(Stone s, int pos) throws IllegalArgumentException {
         if (s != Stone.RED && s != Stone.YELLOW) throw new IllegalArgumentException("Not a valid stone type");
         if (pos < 0 || pos >= 7) throw new IllegalArgumentException("Not a valid slot");
         if (grid[pos][5] != Stone.NONE) throw new IllegalArgumentException("Slot already taken");
@@ -27,10 +27,45 @@ public class Board {
 
     }
 
-    Stone correspondingWinnerStone(Stone s){
-        if(s == Stone.RED) return Stone.WINNING_RED;
-        if(s == Stone.YELLOW) return Stone.WINNING_YELLOW;
-        throw new  IllegalArgumentException("No such corresponding winning Stone");
+    Stone correspondingWinnerStone(Stone s) {
+        if (s == Stone.RED) return Stone.WINNING_RED;
+        if (s == Stone.YELLOW) return Stone.WINNING_YELLOW;
+        throw new IllegalArgumentException("No such corresponding winning Stone");
+    }
+
+    Boolean samePlayer(Stone s1, Stone s2) {
+        if (s1 == s2) return true;
+        if (s1 == Stone.YELLOW && s2 == Stone.WINNING_YELLOW) return true;
+        if (s1 == Stone.WINNING_YELLOW && s2 == Stone.YELLOW) return true;
+        if (s1 == Stone.RED && s2 == Stone.WINNING_RED) return true;
+        if (s1 == Stone.WINNING_RED && s2 == Stone.RED) return true;
+        return false;
+    }
+
+    private boolean directionHasWinner(int x, int y) {
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 6 && grid[i][j] != Stone.NONE; j++) {
+                try {
+                    boolean slotWinning = true;
+                    for (int k = 0; k < 4; k++) {
+                        if (!samePlayer(grid[i][j], grid[i + k * x][j + k * y])) {
+                            slotWinning = false;
+                            break;
+                        }
+                    }
+                    if (slotWinning) return true;
+                } catch (IndexOutOfBoundsException _) {}
+            }
+        }
+        return false;
+    }
+
+    public boolean hasWinner2() {
+        return directionHasWinner(1,0) ||
+                directionHasWinner(1,1) ||
+                directionHasWinner(0,1) ||
+                directionHasWinner(-1,1) ;
+
     }
 
     public boolean hasWinner() {
@@ -40,7 +75,7 @@ public class Board {
         //Diagonal right
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 3; j++) {
-                if (    grid[i][j] == grid[i + 1][j + 1] &&
+                if (grid[i][j] == grid[i + 1][j + 1] &&
                         grid[i][j] == grid[i + 2][j + 2] &&
                         grid[i][j] == grid[i + 3][j + 3] &&
                         grid[i][j] != Stone.NONE
@@ -48,9 +83,9 @@ public class Board {
                 ) {
 
                     grid[i][j] = correspondingWinnerStone(grid[i][j]);
-                    grid[i+1][j+1] = correspondingWinnerStone(grid[i+1][j+1]);
-                    grid[i+2][j+2] = correspondingWinnerStone(grid[i+2][j+2]);
-                    grid[i+3][j+3] = correspondingWinnerStone(grid[i+3][j+3]);
+                    grid[i + 1][j + 1] = correspondingWinnerStone(grid[i + 1][j + 1]);
+                    grid[i + 2][j + 2] = correspondingWinnerStone(grid[i + 2][j + 2]);
+                    grid[i + 3][j + 3] = correspondingWinnerStone(grid[i + 3][j + 3]);
                     hasWinner = true;
                 }
             }
@@ -58,16 +93,16 @@ public class Board {
         //Diagonal left
         for (int i = 3; i < 7; i++) {
             for (int j = 0; j < 3; j++) {
-                if (    grid[i][j] == grid[i - 1][j + 1] &&
+                if (grid[i][j] == grid[i - 1][j + 1] &&
                         grid[i][j] == grid[i - 2][j + 2] &&
-                        grid[i][j] == grid[i - 3][j + 3]&&
+                        grid[i][j] == grid[i - 3][j + 3] &&
                         grid[i][j] != Stone.NONE
                 ) {
 
                     grid[i][j] = correspondingWinnerStone(grid[i][j]);
-                    grid[i-1][j+1] = correspondingWinnerStone(grid[i-1][j+1]);
-                    grid[i-2][j+2] = correspondingWinnerStone(grid[i-2][j+2]);
-                    grid[i-3][j+3] = correspondingWinnerStone(grid[i-3][j+3]);
+                    grid[i - 1][j + 1] = correspondingWinnerStone(grid[i - 1][j + 1]);
+                    grid[i - 2][j + 2] = correspondingWinnerStone(grid[i - 2][j + 2]);
+                    grid[i - 3][j + 3] = correspondingWinnerStone(grid[i - 3][j + 3]);
                     hasWinner = true;
                 }
             }
@@ -75,16 +110,16 @@ public class Board {
         //row
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 6; j++) {
-                if (    grid[i][j] == grid[i + 1][j] &&
+                if (grid[i][j] == grid[i + 1][j] &&
                         grid[i][j] == grid[i + 2][j] &&
-                        grid[i][j] == grid[i + 3][j]&&
+                        grid[i][j] == grid[i + 3][j] &&
                         grid[i][j] != Stone.NONE
                 ) {
 
                     grid[i][j] = correspondingWinnerStone(grid[i][j]);
-                    grid[i+1][j] = correspondingWinnerStone(grid[i+1][j]);
-                    grid[i+2][j] = correspondingWinnerStone(grid[i+2][j]);
-                    grid[i+3][j] = correspondingWinnerStone(grid[i+3][j]);
+                    grid[i + 1][j] = correspondingWinnerStone(grid[i + 1][j]);
+                    grid[i + 2][j] = correspondingWinnerStone(grid[i + 2][j]);
+                    grid[i + 3][j] = correspondingWinnerStone(grid[i + 3][j]);
                     hasWinner = true;
                 }
             }
@@ -92,16 +127,16 @@ public class Board {
         //collum
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 3; j++) {
-                if (    grid[i][j] == grid[i][j + 1] &&
+                if (grid[i][j] == grid[i][j + 1] &&
                         grid[i][j] == grid[i][j + 2] &&
-                        grid[i][j] == grid[i][j + 3]&&
+                        grid[i][j] == grid[i][j + 3] &&
                         grid[i][j] != Stone.NONE
                 ) {
 
                     grid[i][j] = correspondingWinnerStone(grid[i][j]);
-                    grid[i][j+1] = correspondingWinnerStone(grid[i][j+1]);
-                    grid[i][j+2] = correspondingWinnerStone(grid[i][j+2]);
-                    grid[i][j+3] = correspondingWinnerStone(grid[i][j+3]);
+                    grid[i][j + 1] = correspondingWinnerStone(grid[i][j + 1]);
+                    grid[i][j + 2] = correspondingWinnerStone(grid[i][j + 2]);
+                    grid[i][j + 3] = correspondingWinnerStone(grid[i][j + 3]);
                     hasWinner = true;
                 }
             }
