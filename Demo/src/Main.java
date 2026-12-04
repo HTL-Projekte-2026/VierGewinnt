@@ -1,19 +1,22 @@
+/**
+ * this main is meant for testing the basic capabilities of the Board class
+ */
 void main() {
     Player p1 = new Player(true);
     Player p2 = new Player(false);
     Board board = new Board();
-    board.addStone(p2.stone, 0);
+    board.addStone(p2.getStone(), 0);
 
     for (int j = 0; j < 1; j++) {
         for (int i = 0; i < 7; i++) {
-            board.addStone(p1.stone, i);
+            board.addStone(p1.getStone(), i);
         }
     }
-    board.addStone(p2.stone, 3);
-    board.addStone(p2.stone, 3);
+    board.addStone(p2.getStone(), 3);
+    board.addStone(p2.getStone(), 3);
     for (int j = 0; j < 2; j++) {
         for (int i = 0; i < 7; i++) {
-            board.addStone(p1.stone, i);
+            board.addStone(p1.getStone(), i);
         }
     }
     System.out.println(board.hasWinner());
@@ -22,57 +25,57 @@ void main() {
 
     board = new Board();
 
-    board.addStone(p1.stone, 0);
-    board.addStone(p1.stone, 0);
-    board.addStone(p1.stone, 0);
-    board.addStone(p1.stone, 0);
+    board.addStone(p1.getStone(), 0);
+    board.addStone(p1.getStone(), 0);
+    board.addStone(p1.getStone(), 0);
+    board.addStone(p1.getStone(), 0);
     System.out.println(board.hasWinner());
 
     board = new Board();
 
-    board.addStone(p1.stone, 0);
-    board.addStone(p1.stone, 1);
-    board.addStone(p1.stone, 2);
-    board.addStone(p1.stone, 3);
-    System.out.println(board.hasWinner());
-
-
-    board = new Board();
-
-
-    board.addStone(p2.stone, 1);
-    board.addStone(p2.stone, 2);
-    board.addStone(p2.stone, 3);
-
-    board.addStone(p2.stone, 2);
-    board.addStone(p2.stone, 3);
-
-
-    board.addStone(p2.stone, 3);
-
-    board.addStone(p1.stone, 0);
-    board.addStone(p1.stone, 1);
-    board.addStone(p1.stone, 2);
-    board.addStone(p1.stone, 3);
+    board.addStone(p1.getStone(), 0);
+    board.addStone(p1.getStone(), 1);
+    board.addStone(p1.getStone(), 2);
+    board.addStone(p1.getStone(), 3);
     System.out.println(board.hasWinner());
 
 
     board = new Board();
 
 
-    board.addStone(p2.stone, 3);
-    board.addStone(p2.stone, 2);
-    board.addStone(p2.stone, 1);
+    board.addStone(p2.getStone(), 1);
+    board.addStone(p2.getStone(), 2);
+    board.addStone(p2.getStone(), 3);
 
-    board.addStone(p2.stone, 2);
-    board.addStone(p2.stone, 1);
+    board.addStone(p2.getStone(), 2);
+    board.addStone(p2.getStone(), 3);
 
 
-    board.addStone(p2.stone, 1);
+    board.addStone(p2.getStone(), 3);
 
-    board.addStone(p1.stone, 4);
-    board.addStone(p1.stone, 1);
-    board.addStone(p1.stone, 2);
-    board.addStone(p1.stone, 3);
+    board.addStone(p1.getStone(), 0);
+    board.addStone(p1.getStone(), 1);
+    board.addStone(p1.getStone(), 2);
+    board.addStone(p1.getStone(), 3);
+    System.out.println(board.hasWinner());
+
+
+    board = new Board();
+
+
+    board.addStone(p2.getStone(), 3);
+    board.addStone(p2.getStone(), 2);
+    board.addStone(p2.getStone(), 1);
+
+    board.addStone(p2.getStone(), 2);
+    board.addStone(p2.getStone(), 1);
+
+
+    board.addStone(p2.getStone(), 1);
+
+    board.addStone(p1.getStone(), 4);
+    board.addStone(p1.getStone(), 1);
+    board.addStone(p1.getStone(), 2);
+    board.addStone(p1.getStone(), 3);
     System.out.println(board.hasWinner());
 }
