@@ -1,6 +1,7 @@
 module com.example.viergewinnt {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.logging;
 
     opens com.example.viergewinnt to javafx.fxml;
     exports com.example.viergewinnt;

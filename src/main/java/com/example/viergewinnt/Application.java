@@ -7,13 +7,20 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.logging.ConsoleHandler;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class Application extends javafx.application.Application {
     @Override
     public void start(Stage stage) throws IOException {
+        Logger log = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
+        log.setLevel(Level.ALL);
+
         // Check whether 3D is supported
         if (!Platform.isSupported(ConditionalFeature.SCENE3D)) {
-            System.out.println("Cannot start the game. 3D is NOT supported !!");
+            log.severe("3D is not supported on this device");
             return;
         }
 
