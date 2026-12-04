@@ -1,3 +1,5 @@
+package com.example.viergewinnt.backend;
+
 /**
  * Holds all possible states of a board slot
  */

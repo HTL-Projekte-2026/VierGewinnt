@@ -1,3 +1,5 @@
+package com.example.viergewinnt.backend;
+
 /**
  * Defines a player
  */
