@@ -1,0 +1,30 @@
+/**
+ * Defines a player
+ */
+public class Player {//maybe this will become a field
+    private boolean isStartPlayer;//maybe automate through static variable
+    private String name;
+    private Stone stone;
+
+    public Player(boolean isStartPlayer) {
+        this(isStartPlayer ? "Player 1" : "Player 2", isStartPlayer);
+    }
+
+    public Player(String name, boolean isStartPlayer) {
+        this.isStartPlayer = isStartPlayer;
+        this.name = name;
+        stone = isStartPlayer ? Stone.RED : Stone.YELLOW;
+    }
+
+    public boolean isStartPlayer() {
+        return isStartPlayer;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Stone getStone() {
+        return stone;
+    }
+}
