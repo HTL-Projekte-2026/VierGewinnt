@@ -2,6 +2,7 @@ package com.example.viergewinnt;
 
 import javafx.application.ConditionalFeature;
 import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
@@ -22,8 +23,8 @@ public class Application extends javafx.application.Application {
             return;
         }
 
-        StackPane rootPane = new StackPane();
-        Scene scene = new Scene(rootPane, 320, 240);
+        FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("gameView.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 800, 600);
         stage.setTitle("Vier Gewinnt");
         stage.setScene(scene);
         stage.show();
