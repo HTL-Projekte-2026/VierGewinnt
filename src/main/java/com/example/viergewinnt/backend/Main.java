@@ -5,8 +5,8 @@ package com.example.viergewinnt.backend;
  */
 public class Main {
     public static void main(String[] args) {
-        Player p1 = new Player(true);
-        Player p2 = new Player(false);
+        Player p1 = new Player();
+        Player p2 = new Player();
         Board board = new Board();
         board.addStone(p2.getStone(), 0);
 

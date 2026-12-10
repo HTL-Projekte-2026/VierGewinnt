@@ -10,8 +10,8 @@ import com.example.viergewinnt.backend.*;
 import java.io.IOException;
 
 public class Application extends javafx.application.Application {
-    static public Player p1 = new Player(true);
-    static public Player p2 = new Player(false);
+    static public Player p1 = new Player();
+    static public Player p2 = new Player();
     static public Board board = new Board();
 
 
