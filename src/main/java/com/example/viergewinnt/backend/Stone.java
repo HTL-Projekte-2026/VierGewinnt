@@ -4,11 +4,21 @@ package com.example.viergewinnt.backend;
  * Holds all possible states of a board slot
  */
 public enum Stone {
-    RED,
-    YELLOW,
-    WINNING_RED, //winning means that the stone is part of 4
-    WINNING_YELLOW,
-    NONE;//empty
+    RED("red-stone"),
+    YELLOW("yellow-stone"),
+    WINNING_RED("red-winning-stone"), //winning means that the stone is part of 4
+    WINNING_YELLOW("yellow-winning-stone"),
+    NONE("empty-slot");//empty
+
+    public final String css;
+
+    Stone(String css) {
+        this.css = css;
+    }
+
+    public String css() {
+        return css;
+    }
 
     @Override
     public String toString() {
