@@ -7,6 +7,7 @@ public class Player {//maybe this will become a field
     private boolean isStartPlayer;//maybe automate through static variable
     private String name;
     private Stone stone;
+    private boolean isWinner;
 
     public Player(boolean isStartPlayer) {
         this(isStartPlayer ? "Player 1" : "Player 2", isStartPlayer);
@@ -16,6 +17,7 @@ public class Player {//maybe this will become a field
         this.isStartPlayer = isStartPlayer;
         this.name = name;
         stone = isStartPlayer ? Stone.RED : Stone.YELLOW;
+        isWinner = false;
     }
 
     public boolean isStartPlayer() {
@@ -28,5 +30,14 @@ public class Player {//maybe this will become a field
 
     public Stone getStone() {
         return stone;
+    }
+
+    public boolean isWinner() {
+        return isWinner;
+    }
+
+
+    public void winner() {
+        isWinner = true;
     }
 }

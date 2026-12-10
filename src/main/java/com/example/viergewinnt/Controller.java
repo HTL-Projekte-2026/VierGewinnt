@@ -50,6 +50,7 @@ public class Controller {
     }
 
     private void endGame() {
+        accPlayer.winner();
         updateBoard();
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 6; j++) {
