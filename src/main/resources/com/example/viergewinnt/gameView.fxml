@@ -1,59 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.layout.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="447.0" layoutX="136.0" layoutY="87.0" stroke="BLACK" strokeType="INSIDE" width="529.0" />
-      <Circle fill="BLACK" layoutX="187.0" layoutY="490.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="187.0" layoutY="422.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="187.0" layoutY="351.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="187.0" layoutY="281.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="187.0" layoutY="213.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="187.0" layoutY="143.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
 
-      <Circle fill="BLACK" layoutX="258.0" layoutY="490.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="258.0" layoutY="422.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="258.0" layoutY="351.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="258.0" layoutY="281.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="258.0" layoutY="213.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="258.0" layoutY="143.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0"
+      prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.viergewinnt.Controller">
 
-      <Circle fill="BLACK" layoutX="329.0" layoutY="490.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="329.0" layoutY="422.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="329.0" layoutY="351.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="329.0" layoutY="281.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="329.0" layoutY="213.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="329.0" layoutY="143.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-
-      <Circle fill="BLACK" layoutX="400.0" layoutY="490.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="400.0" layoutY="422.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="400.0" layoutY="351.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="400.0" layoutY="281.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="400.0" layoutY="213.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="400.0" layoutY="143.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-
-      <Circle fill="BLACK" layoutX="471.0" layoutY="490.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="471.0" layoutY="422.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="471.0" layoutY="351.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="471.0" layoutY="281.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="471.0" layoutY="213.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="471.0" layoutY="143.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-
-      <Circle fill="BLACK" layoutX="542.0" layoutY="490.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="542.0" layoutY="422.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="542.0" layoutY="351.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="542.0" layoutY="281.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="542.0" layoutY="213.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="542.0" layoutY="143.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-
-      <Circle fill="BLACK" layoutX="613.0" layoutY="490.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="613.0" layoutY="422.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="613.0" layoutY="351.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="613.0" layoutY="281.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="613.0" layoutY="213.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-      <Circle fill="BLACK" layoutX="613.0" layoutY="143.0" radius="31.0" stroke="BLACK" strokeType="INSIDE" />
-   </children>
+   <GridPane fx:id="fboard" layoutX="48.0" layoutY="101.0" prefHeight="470.0" prefWidth="703.0">
+   <!--Controller fills this-->
+   </GridPane>
 </Pane>
