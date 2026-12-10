@@ -28,10 +28,17 @@ public class Board {
     }
 
     /**
+     * @return copy of board
+     */
+    public Stone getSlot(int col, int row) {
+        return grid[col][row];
+    }
+
+    /**
      * Adds one stone to the grid
      *
      * @param s   which type of stone
-     * @param pos the row
+     * @param pos the collum
      * @throws IllegalArgumentException if not placeable
      */
     public void addStone(Stone s, int pos) throws IllegalArgumentException {//add a given stone
