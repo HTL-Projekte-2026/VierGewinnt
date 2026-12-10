@@ -1,0 +1,21 @@
+.red-stone{
+    -fx-fill:red;
+}
+
+.yellow-stone{
+    -fx-fill:yellow;
+
+}
+
+.red-winning-stone{
+    -fx-fill: #6c0101;
+
+}
+
+.yellow-winning-stone{
+    -fx-fill: #7e7e02;
+}
+
+.empty-slot{
+    -fx-fill: black;
+}
