@@ -9,12 +9,18 @@ public class Player {//maybe this will become a field
     private Stone stone;
     private boolean isWinner;
 
-    public Player(boolean isStartPlayer) {
-        this(isStartPlayer ? "Player 1" : "Player 2", isStartPlayer);
+    static boolean doesStartPlayerExist =false;
+    static boolean doesWinnerExist =false;
+
+    public Player() {
+        this(doesStartPlayerExist ? "Player 1" : "Player 2");
     }
 
-    public Player(String name, boolean isStartPlayer) {
-        this.isStartPlayer = isStartPlayer;
+    public Player(String name) {
+        if(doesStartPlayerExist)
+        {doesStartPlayerExist=false;
+        this.isStartPlayer = true;
+        }
         this.name = name;
         stone = isStartPlayer ? Stone.RED : Stone.YELLOW;
         isWinner = false;
@@ -38,6 +44,8 @@ public class Player {//maybe this will become a field
 
 
     public void winner() {
+        if(doesWinnerExist)throw new IllegalArgumentException("There can't be two winners!");
+        doesWinnerExist = true;
         isWinner = true;
     }
 }
