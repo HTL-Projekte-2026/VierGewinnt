@@ -21,7 +21,7 @@ public class Application extends javafx.application.Application {
 
         FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("gameView.fxml"));
 
-        Scene scene = new Scene(fxmlLoader.load(), 800, 600);//set size
+        Scene scene = new Scene(fxmlLoader.load(), 530, 500);//set size
         stage.setResizable(false);
 
         stage.setTitle("Vier Gewinnt");//set title
