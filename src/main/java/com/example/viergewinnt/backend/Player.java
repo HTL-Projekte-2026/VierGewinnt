@@ -17,10 +17,11 @@ public class Player {//maybe this will become a field
     }
 
     public Player(String name) {
-        if(doesStartPlayerExist)
-        {doesStartPlayerExist=false;
+        if(!doesStartPlayerExist)
+        {doesStartPlayerExist=true;
         this.isStartPlayer = true;
         }
+        else isStartPlayer=false;
         this.name = name;
         stone = isStartPlayer ? Stone.RED : Stone.YELLOW;
         isWinner = false;
