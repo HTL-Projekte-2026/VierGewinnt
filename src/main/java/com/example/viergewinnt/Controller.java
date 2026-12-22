@@ -7,7 +7,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.shape.Circle;
 
 
-public class Controller {
+public class Controller implements IManageScene {
+    SceneManager sm;
 
     @FXML
     public GridPane fboard; // javafx board
@@ -63,5 +64,10 @@ public class Controller {
                 circles[i][j].getStyleClass().setAll(board.getSlot(i, j).css);
             }
         }
+    }
+
+    @Override
+    public void setSceneManager(SceneManager sm) {
+        this.sm = sm;
     }
 }

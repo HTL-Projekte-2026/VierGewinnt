@@ -29,8 +29,8 @@ public class StartScreenController implements IManageScene {
     @FXML
     public void onStartButtonClick() throws IOException {
         if (sm != null) {
-            sm.switchTo("gameView.fxml");
-            sm.addCss("style.css");
+            sm.switchTo("playerNameFields.fxml");
+            // sm.addCss("style.css");
         }
     }
 }
