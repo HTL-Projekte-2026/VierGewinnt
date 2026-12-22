@@ -10,22 +10,20 @@ import javafx.scene.shape.Circle;
 public class Controller {
 
     @FXML
-    public GridPane fboard;//javafx board
+    public GridPane fboard; // javafx board
 
-    private final Circle[][] circles = new Circle[7][6];//circle elements
+    private final Circle[][] circles = new Circle[7][6];// circle elements
 
-
-    //get all objects from Application
+    // get all objects from Application
     Board board = Application.board;
     Player player1 = Application.p1;
     Player player2 = Application.p2;
 
-    Player accPlayer;//player on turn
-
+    Player accPlayer; // player on turn
 
     @FXML
     public void initialize() {
-        //fill grid fboard
+        // fill grid fboard
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 6; j++) {
                 Circle slot = new Circle(31);
@@ -66,6 +64,4 @@ public class Controller {
             }
         }
     }
-
-
 }
