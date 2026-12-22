@@ -1,5 +1,8 @@
 package com.example.viergewinnt.frontend;
 
+import java.io.IOException;
+
+import com.example.viergewinnt.IManageScene;
 import com.example.viergewinnt.SceneManager;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
@@ -7,7 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-public class StartScreenController {
+public class StartScreenController implements IManageScene {
     // startScreen
     @FXML Button startButton;
 
@@ -16,13 +19,17 @@ public class StartScreenController {
     @FXML TextField playerNameTextField;
     @FXML Button sendButton;
 
-    SceneManager sceneManager;
+    SceneManager sm = null;
 
+    @Override
     public void setSceneManager(SceneManager sm) {
-        sceneManager = sm;
+        this.sm = sm;
     }
 
-    public void onStartButtonClick() {
-
+    @FXML
+    public void onStartButtonClick() throws IOException {
+        if (sm != null) {
+            sm.switchTo("gameView.fxml");
+        }
     }
 }

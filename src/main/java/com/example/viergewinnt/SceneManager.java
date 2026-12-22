@@ -19,13 +19,16 @@ public class SceneManager {
     public void switchTo(String fxmlPath) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource(fxmlPath));
         Parent root = fxmlLoader.load();
-
-        if (scene == null) {
-            scene = new Scene(root);
-
-        } else {
-            scene.setRoot(root);
+        Object controller = fxmlLoader.getController();
+        if (controller instanceof IManageScene) {
+            ((IManageScene)controller).setSceneManager(this);
         }
+
+        if (scene == null)
+            scene = new Scene(root);
+        else 
+            scene.setRoot(root);
+
         stage.setScene(scene);
         stage.show();
     }
