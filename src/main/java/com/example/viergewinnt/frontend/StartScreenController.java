@@ -4,8 +4,8 @@ import java.io.IOException;
 
 import com.example.viergewinnt.IManageScene;
 import com.example.viergewinnt.SceneManager;
+
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -30,6 +30,7 @@ public class StartScreenController implements IManageScene {
     public void onStartButtonClick() throws IOException {
         if (sm != null) {
             sm.switchTo("gameView.fxml");
+            sm.addCss("style.css");
         }
     }
 }

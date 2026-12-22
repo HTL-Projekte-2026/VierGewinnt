@@ -32,4 +32,9 @@ public class SceneManager {
         stage.setScene(scene);
         stage.show();
     }
+
+    public void addCss(String cssPath) throws IOException {
+        String css = getClass().getResource(cssPath).toExternalForm(); // add stylesheet
+        scene.getStylesheets().add(css);
+    }
 }
